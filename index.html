@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>❤ Surat Untuk Mami Xintaaaaa</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Segoe UI", "Poppins", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(
+          145deg,
+          #fce4ec 0%,
+          #f3e5f5 40%,
+          #e8eaf6 70%,
+          #e0f7fa 100%
+        );
+        padding: 20px;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* ─── Container untuk hati jatuh ─── */
+      #hearts-container {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        transform: translateZ(0);
+      }
+
+      /* ─── Hati jatuh (Dioptimasi) ─── */
+      .falling-heart {
+        position: absolute;
+        top: -10%;
+        font-size: 1.4rem;
+        opacity: 0.5;
+        animation: fall linear infinite;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6);
+          opacity: 0.2;
+        }
+        10% {
+          opacity: 0.7;
+        }
+        90% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translate3d(var(--drift, 40px), 110vh, 0)
+            rotate(720deg) scale(0.4);
+          opacity: 0.1;
+        }
+      }
+
+      /* ─── Amplop / Surat (Ringan tanpa backdrop-filter) ─── */
+      .envelope {
+        position: relative;
+        z-index: 1;
+        max-width: 520px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 40px;
+        padding: 40px 30px 50px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08),
+          0 5px 15px rgba(233, 30, 99, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        text-align: center;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        overflow: hidden;
+      }
+
+      .envelope::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 30% 20%,
+          rgba(255, 182, 193, 0.25) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+        border-radius: 40px;
+      }
+
+      .envelope:active {
+        transform: scale(0.96);
+      }
+
+      /* ─── Dekorasi ─── */
+      .stamp {
+        font-size: 2.4rem;
+        margin-bottom: 8px;
+        display: inline-block;
+        animation: floatStamp 3s ease-in-out infinite;
+      }
+
+      @keyframes floatStamp {
+        0%,
+        100% {
+          transform: rotate(-4deg) translateY(0);
+        }
+        50% {
+          transform: rotate(4deg) translateY(-6px);
+        }
+      }
+
+      .letter-icon {
+        font-size: 4.5rem;
+        line-height: 1;
+        margin: 4px 0 12px;
+        display: block;
+        animation: letterPulse 2.5s ease-in-out infinite;
+      }
+
+      @keyframes letterPulse {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.08) rotate(-2deg);
+        }
+      }
+
+      .main-title {
+        font-size: clamp(2.2rem, 8vw, 3.8rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #e91e63, #9c27b0, #3f51b5);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradShift 6s ease-in-out infinite alternate;
+        margin: 8px 0 4px;
+        line-height: 1.2;
+      }
+
+      @keyframes gradShift {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 100% 100%;
+        }
+      }
+
+      .sub-text {
+        font-size: clamp(1rem, 2.5vw, 1.3rem);
+        color: rgba(233, 30, 99, 0.75);
+        font-weight: 500;
+        margin-top: 16px;
+        letter-spacing: 0.03em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .sub-text span {
+        background: rgba(233, 30, 99, 0.08);
+        padding: 4px 14px;
+        border-radius: 30px;
+        border: 1px solid rgba(233, 30, 99, 0.12);
+        font-size: 0.85rem;
+      }
+
+      .click-hint {
+        margin-top: 28px;
+        font-size: clamp(0.8rem, 1.6vw, 1rem);
+        color: rgba(0, 0, 0, 0.4);
+        letter-spacing: 0.06em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        animation: hintPulse 2.8s ease-in-out infinite;
+      }
+
+      @keyframes hintPulse {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.95;
+          transform: scale(1.04);
+        }
+      }
+
+      .click-hint i {
+        font-style: normal;
+        font-size: 1.2rem;
+      }
+
+      .divider {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(233, 30, 99, 0.25),
+          transparent
+        );
+        margin: 16px auto 12px;
+        border-radius: 4px;
+      }
+
+      @media (max-width: 480px) {
+        .envelope {
+          padding: 30px 20px 40px;
+          border-radius: 28px;
+        }
+        .letter-icon {
+          font-size: 3.2rem;
+        }
+        .stamp {
+          font-size: 1.8rem;
+        }
+        .click-hint {
+          margin-top: 20px;
+          font-size: 0.75rem;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .envelope {
+          padding: 24px 14px 32px;
+        }
+        .main-title {
+          font-size: clamp(1.6rem, 7vw, 2.2rem);
+        }
+        .letter-icon {
+          font-size: 2.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hearts-container"></div>
+
+    <div
+      class="envelope"
+      id="surat"
+      role="button"
+      tabindex="0"
+      aria-label="Buka surat untuk Keycaaa">
+      <div class="stamp">💌</div>
+      <span class="letter-icon">✉️</span>
+      <h1 class="main-title">❤ Letter For Mami Xintaaa!! ❤</h1>
+      <div class="divider"></div>
+      <div class="sub-text">
+        <span>✨ untukmu</span>
+        <span>💖 dari hati Kecil Anak Kamuu</span>
+      </div>
+      <div class="click-hint"><i>👆</i> klik untuk membuka <i>💫</i></div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const surat = document.getElementById("surat");
+        const heartsContainer = document.getElementById("hearts-container");
+
+        const HEART_EMOJIS = ["❤️", "💕", "💗", "💖", "♥️", "💘", "💝"];
+        const MAX_HEARTS = 22; // Dikurangi dari 35 agar ringan di HP
+
+        function createFallingHeart() {
+          if (heartsContainer.children.length >= MAX_HEARTS) return;
+
+          const el = document.createElement("div");
+          el.className = "falling-heart";
+          el.textContent =
+            HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+
+          const left = Math.random() * 100;
+          el.style.left = left + "%";
+
+          const size = 0.8 + Math.random() * 1.8;
+          el.style.fontSize = size + "rem";
+
+          const duration = 6 + Math.random() * 9;
+          el.style.animationDuration = duration + "s";
+
+          const drift = (Math.random() - 0.5) * 140;
+          el.style.setProperty("--drift", drift + "px");
+
+          el.style.opacity = 0.35 + Math.random() * 0.45;
+
+          const delay = Math.random() * 4;
+          el.style.animationDelay = delay + "s";
+
+          heartsContainer.appendChild(el);
+
+          const totalTime = (duration + delay) * 1000 + 500;
+          setTimeout(() => {
+            if (el.parentNode) {
+              el.remove();
+            }
+          }, totalTime);
+        }
+
+        function startFallingHearts() {
+          for (let i = 0; i < 8; i++) {
+            setTimeout(() => createFallingHeart(), i * 350);
+          }
+
+          setInterval(() => {
+            if (heartsContainer.children.length < MAX_HEARTS) {
+              createFallingHeart();
+            }
+          }, 1100);
+        }
+
+        function bukaSurat() {
+          surat.style.transition = "transform 0.15s ease, opacity 0.2s ease";
+          surat.style.transform = "scale(0.92)";
+          surat.style.opacity = "0.7";
+
+          setTimeout(() => {
+            window.location.href = "awalan.html";
+          }, 200);
+        }
+
+        surat.addEventListener("click", bukaSurat);
+        surat.addEventListener(
+          "touchstart",
+          function () {
+            if (!this._clicked) {
+              this._clicked = true;
+              bukaSurat();
+              setTimeout(() => {
+                this._clicked = false;
+              }, 500);
+            }
+          },
+          { passive: true }
+        );
+
+        surat.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            bukaSurat();
+          }
+        });
+
+        startFallingHearts();
+      })();
+    </script>
+  </body>
+</html>
